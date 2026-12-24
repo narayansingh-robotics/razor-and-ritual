@@ -7,6 +7,8 @@
 <meta name="description" content="RAZOR & RITUAL — a premium men's salon sample website concept for Gurugram, with a cinematic 3D-depth hero, services, stylists, packages and a working booking demo.">
 <link rel="icon" href="data:,">
 <title>RAZOR &amp; RITUAL — Premium Men's Salon, Gurugram (Sample)</title>
+<link rel="preload" as="image" href="assets/chair-cutout.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/shelf.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -83,7 +85,7 @@ h1,h2,h3{line-height:1.02;margin:0}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:rgba(12,10,7,.45);color:var(--cream);border-color:rgba(244,234,214,.4);box-shadow:none;backdrop-filter:blur(8px)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold-2)}
-.btn.small{min-height:42px;padding:10px 20px;font-size:.74rem}
+.btn.small{min-height:44px;padding:10px 20px;font-size:.74rem}
 .burger{
   display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;
   border:1px solid var(--line);background:rgba(12,10,7,.55);color:var(--cream);
@@ -113,8 +115,8 @@ h1,h2,h3{line-height:1.02;margin:0}
 
 
 /* ---------- HERO / CINEMATIC PHOTOREAL DEPTH ---------- */
-.hero{position:relative;height:215svh;background:#070605}
-.hero-sticky{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;perspective:1300px;touch-action:pan-y;background:#070605}
+.hero{position:relative;height:165svh;background:#070605}
+.hero-sticky{position:sticky;top:0;height:100svh;min-height:min(640px,100svh);overflow:hidden;isolation:isolate;perspective:1300px;touch-action:pan-y;background:#070605}
 .plane{position:absolute;will-change:transform,opacity}
 .hero-bg-wrap{inset:-7%;z-index:0}
 .hero-bg{width:100%;height:100%;object-fit:cover;object-position:62% 50%;filter:blur(4px) brightness(.62) saturate(1.08);transform:scale(1.12)}
@@ -174,7 +176,7 @@ h1,h2,h3{line-height:1.02;margin:0}
 .hero-grain{position:absolute;inset:-40px;z-index:8;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
 .hero-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(88% 78% at 50% 44%,transparent 52%,rgba(4,3,2,.66) 100%)}
-.scroll-hint{position:absolute;z-index:9;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--cream-dim);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;font-weight:700;text-decoration:none;padding:8px 14px;text-shadow:0 4px 18px #000}
+.scroll-hint{position:absolute;z-index:9;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:flex-end;color:var(--cream-dim);font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;font-weight:700;text-decoration:none;padding:8px 14px;text-shadow:0 4px 18px #000}
 .scroll-hint::after{content:"";width:1px;height:40px;background:linear-gradient(180deg,var(--gold),transparent)}
 @media(max-width:1100px){
   .chip-c{display:none}
@@ -187,8 +189,8 @@ h1,h2,h3{line-height:1.02;margin:0}
   .hero-copy{width:min(430px,48vw)}
 }
 @media(max-width:640px){
-  .hero{height:195svh}
-  .hero-sticky{min-height:600px}
+  .hero{height:138svh}
+  .hero-sticky{min-height:min(600px,100svh)}
   .hero-head{top:10.5%;right:0}
   .hero-kicker{letter-spacing:.2em;font-size:.6rem;gap:10px;margin-bottom:14px}
   .hero-kicker::before,.hero-kicker::after{width:26px}
@@ -206,7 +208,8 @@ h1,h2,h3{line-height:1.02;margin:0}
   .chip-a{display:none}
   .chip-b{left:16px;right:auto;bottom:auto;top:52%;padding:10px 13px}
   .chip-b strong{font-size:.9rem}
-  .scroll-hint{display:none}
+  .scroll-hint{left:16px;transform:none;align-items:flex-start;bottom:12px;padding:6px 4px;font-size:.58rem}
+  .scroll-hint::after{height:24px}
   .bokeh-1{width:90px;height:90px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -239,7 +242,7 @@ h1,h2,h3{line-height:1.02;margin:0}
 .svc{
   background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
   border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .3s,border-color .3s;transform-style:preserve-3d;will-change:transform;
+  transition:transform .3s,border-color .3s;transform-style:preserve-3d;will-change:transform;touch-action:pan-y;
 }
 .svc:hover{border-color:var(--line)}
 .svc-img{height:168px;overflow:hidden;position:relative}
@@ -320,7 +323,7 @@ h1,h2,h3{line-height:1.02;margin:0}
 
 /* ---------- GALLERY ---------- */
 .gallery{background:var(--bg2);border-block:1px solid var(--line-soft)}
-.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:14px;grid-auto-flow:dense}
 .gal-item{border:0;padding:0;border-radius:16px;overflow:hidden;position:relative;background:var(--panel);min-height:44px}
 .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .gal-item:hover img,.gal-item:focus-visible img{transform:scale(1.08)}
@@ -340,7 +343,7 @@ h1,h2,h3{line-height:1.02;margin:0}
 .pack{
   background:linear-gradient(165deg,var(--panel2),var(--panel) 60%);
   border:1px solid var(--line-soft);border-radius:22px;padding:34px 30px;
-  display:flex;flex-direction:column;transition:border-color .3s;transform-style:preserve-3d;will-change:transform;
+  display:flex;flex-direction:column;transition:border-color .3s;transform-style:preserve-3d;will-change:transform;touch-action:pan-y;
 }
 .pack:hover{border-color:var(--line)}
 .pack.featured{border-color:var(--gold);background:linear-gradient(165deg,#2a2113,#171410 62%)}
@@ -469,7 +472,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
 .foot-grid h4{margin:0 0 16px;font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 .foot-grid p,.foot-grid li{color:var(--muted);font-size:.92rem}
 .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.foot-grid a{text-decoration:none;color:var(--cream-dim);display:inline-block;padding:5px 0;min-height:32px}
+.foot-grid a{text-decoration:none;color:var(--cream-dim);display:inline-flex;align-items:center;padding:10px 0;min-height:44px}
 .foot-grid a:hover{color:var(--gold-2)}
 .foot-brand{font-size:1.7rem;font-weight:900;letter-spacing:.1em;margin-bottom:12px}
 .foot-brand .serif-i{color:var(--gold-2)}
@@ -502,6 +505,24 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
 .lb-prev{left:16px}.lb-next{right:16px}
 .lb-close{top:20px;right:16px;transform:none}
 @media(max-width:640px){.lb-prev{left:8px}.lb-next{right:8px}.lb-btn{width:46px;height:46px}}
+
+/* ---------- PHONE PERFORMANCE ---------- */
+@media(max-width:760px){
+  .nav,.mobile-menu,.chip,.zone-tag,.btn.ghost,.lightbox{
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  .nav{background:rgba(9,8,6,.94)}
+  .mobile-menu{background:#0d0b08}
+  .chip{background:#1a1610}
+  .zone-tag{background:rgba(12,10,7,.88)}
+  .btn.ghost{background:rgba(12,10,7,.82)}
+  .lightbox{background:rgba(5,4,3,.97)}
+  .hero-grain{display:none}
+  .bokeh-3,.bokeh-4{display:none}
+  .chair-wrap img.chair-main{filter:drop-shadow(0 18px 20px rgba(0,0,0,.6)) saturate(1.03)}
+  .float-obj{filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))}
+  .plane{will-change:transform}
+}
 
 /* ---------- REVEAL ---------- */
 /* Visible by default; reveal animation only enhances when scrolled into view */
@@ -556,7 +577,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
 <section class="hero" id="home">
   <div class="hero-sticky" id="heroSticky">
     <div class="plane hero-bg-wrap" id="heroBgWrap">
-      <img class="hero-bg" src="assets/shelf.jpg" alt="" aria-hidden="true">
+      <img class="hero-bg" src="assets/shelf.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
     </div>
     <div class="hero-shade"></div>
     <div class="plane bokeh bokeh-1" data-depth="-30" aria-hidden="true"></div>
@@ -577,14 +598,14 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
 
     <div class="plane chair-wrap" id="chairWrap">
       <div class="chair-shadow" aria-hidden="true"></div>
-      <img class="chair-main" src="assets/chair-cutout.webp" alt="Black leather barber chair with champagne-gold and chrome frame">
+      <img class="chair-main" src="assets/chair-cutout.webp" alt="Black leather barber chair with champagne-gold and chrome frame" fetchpriority="high" decoding="async">
       <div class="chair-sweep" aria-hidden="true"></div>
       <img class="chair-reflect" src="assets/chair-cutout.webp" alt="" aria-hidden="true">
     </div>
 
-    <img class="plane float-obj obj-scissors" data-depth="52" data-rot="-14" data-out="-190,-120" src="assets/scissors-cutout.webp" alt="" aria-hidden="true">
-    <img class="plane float-obj obj-clipper" data-depth="68" data-rot="9" data-out="150,-170" src="assets/clipper-cutout.webp" alt="" aria-hidden="true">
-    <img class="plane float-obj obj-bottle" data-depth="40" data-rot="-5" data-out="-150,90" src="assets/bottle-cutout.webp" alt="" aria-hidden="true">
+    <img class="plane float-obj obj-scissors" data-depth="52" data-rot="-14" data-out="-190,-120" src="assets/scissors-cutout.webp" alt="" aria-hidden="true" decoding="async">
+    <img class="plane float-obj obj-clipper" data-depth="68" data-rot="9" data-out="150,-170" src="assets/clipper-cutout.webp" alt="" aria-hidden="true" decoding="async">
+    <img class="plane float-obj obj-bottle" data-depth="40" data-rot="-5" data-out="-150,90" src="assets/bottle-cutout.webp" alt="" aria-hidden="true" decoding="async">
 
     <div class="plane hero-copy" id="heroCopy">
       <p class="hero-sub">Take the chair. A precision cut, a hot-towel shave, unhurried craft — <strong>grooming treated like a ceremony, not a chore.</strong></p>
@@ -665,7 +686,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
     <div class="zone-word" aria-hidden="true">CHAIR</div>
     <div class="wrap zone-grid">
       <div class="zone-media reveal">
-        <img class="parallax-img" src="assets/interior.jpg" alt="Luxury salon interior with black leather barber chair, gold-framed mirrors and warm shelf lighting">
+        <img class="parallax-img" loading="lazy" decoding="async" src="assets/interior.jpg" alt="Luxury salon interior with black leather barber chair, gold-framed mirrors and warm shelf lighting">
         <div class="zone-tag">Zone 01 · <b>The Chair</b></div>
       </div>
       <div class="zone-copy reveal">
@@ -686,7 +707,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
     <div class="zone-word" aria-hidden="true">CRAFT</div>
     <div class="wrap zone-grid">
       <div class="zone-media reveal">
-        <img class="parallax-img" src="assets/craft-cut.jpg" alt="Barber giving a precision haircut to a client in a dark premium salon">
+        <img class="parallax-img" loading="lazy" decoding="async" src="assets/craft-cut.jpg" alt="Barber giving a precision haircut to a client in a dark premium salon">
         <div class="zone-tag">Zone 02 · <b>The Craft</b></div>
       </div>
       <div class="zone-copy reveal">
@@ -707,7 +728,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
     <div class="zone-word" aria-hidden="true">RITUAL</div>
     <div class="wrap zone-grid">
       <div class="zone-media reveal">
-        <img class="parallax-img" src="assets/shave.jpg" alt="Client reclined in a barber chair with a steaming hot towel over his face during a traditional shave">
+        <img class="parallax-img" loading="lazy" decoding="async" src="assets/shave.jpg" alt="Client reclined in a barber chair with a steaming hot towel over his face during a traditional shave">
         <div class="zone-tag">Zone 03 · <b>The Ritual</b></div>
       </div>
       <div class="zone-copy reveal">
@@ -737,7 +758,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
     </div>
     <div class="stylist-grid">
       <article class="stylist reveal">
-        <img src="assets/stylist-1.jpg" alt="Sample stylist portrait — barber standing behind a black leather chair">
+        <img loading="lazy" decoding="async" src="assets/stylist-1.jpg" alt="Sample stylist portrait — barber standing behind a black leather chair">
         <div class="stylist-body">
           <div class="role">Master Barber · Sample Profile</div>
           <h3>Arjun Mehta</h3>
@@ -747,7 +768,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
         </div>
       </article>
       <article class="stylist reveal">
-        <img src="assets/stylist-2.jpg" alt="Sample stylist portrait — bearded barber with arms crossed in his salon">
+        <img loading="lazy" decoding="async" src="assets/stylist-2.jpg" alt="Sample stylist portrait — bearded barber with arms crossed in his salon">
         <div class="stylist-body">
           <div class="role">Fade Specialist · Sample Profile</div>
           <h3>Kabir Rathore</h3>
@@ -757,7 +778,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
         </div>
       </article>
       <article class="stylist reveal">
-        <img src="assets/stylist-3.jpg" alt="Sample stylist portrait — senior barber with styled moustache in a barbershop">
+        <img loading="lazy" decoding="async" src="assets/stylist-3.jpg" alt="Sample stylist portrait — senior barber with styled moustache in a barbershop">
         <div class="stylist-body">
           <div class="role">Grooming Director · Sample Profile</div>
           <h3>Vikram Sethi</h3>
@@ -999,7 +1020,7 @@ footer{border-top:1px solid var(--line-soft);background:#080706;padding:70px 0 4
   <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close viewer">×</button>
   <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous image">‹</button>
   <figure class="lb-frame" style="margin:0">
-    <img id="lbImg" src="assets/hero-chair.jpg" alt="Black leather barber chair in a dark gold-lit salon">
+    <img id="lbImg" alt="Gallery photo" decoding="async">
     <figcaption class="lb-cap" id="lbCap"></figcaption>
   </figure>
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next image">›</button>
@@ -1017,7 +1038,7 @@ var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySe
 var SERVICES = [
   {id:"haircut", name:"Signature Haircut", cat:"hair", price:499, mins:45, img:"assets/craft-cut.jpg",
    desc:"Consultation, precision cut, wash and styled finish — tailored to your face and hair texture."},
-  {id:"fade", name:"Skin Fade & Finish", cat:"hair", price:599, mins:50, img:"assets/beard-close.jpg",
+  {id:"fade", name:"Skin Fade & Finish", cat:"hair", price:599, mins:50, img:"assets/fade.jpg",
    desc:"Zero-blended fade with razor-sharp line-up, checked from three angles before you stand."},
   {id:"beard", name:"Beard Sculpt", cat:"beard", price:349, mins:30, img:"assets/beard.jpg",
    desc:"Beard shaped to your jawline, edges detailed with a razor, finished with premium oils."},
@@ -1044,9 +1065,9 @@ var selected = {}; /* id -> true */
 
 var GALLERY = [
   {src:"assets/hero-chair.jpg", cap:"The Chair", cls:"wide tall", alt:"Black leather barber chair in a dark gold-lit salon"},
-  {src:"assets/beard.jpg", cap:"Beard Architecture", cls:"", alt:"Barber sculpting a client's beard with a straight razor"},
+  {src:"assets/beard.jpg", cap:"Beard Architecture", cls:"tall", alt:"Barber sculpting a client's beard with a straight razor"},
   {src:"assets/shave.jpg", cap:"Hot-Towel Ritual", cls:"tall", alt:"Client with a steaming hot towel during a traditional shave"},
-  {src:"assets/craft-cut.jpg", cap:"The Craft", cls:"", alt:"Barber giving a precision haircut"},
+  {src:"assets/craft-cut.jpg", cap:"The Craft", cls:"wide", alt:"Barber giving a precision haircut"},
   {src:"assets/wash.jpg", cap:"Hair Spa", cls:"wide", alt:"Client relaxing during a hair wash and scalp massage"},
   {src:"assets/shelf.jpg", cap:"The Shelf", cls:"", alt:"Premium grooming products on illuminated dark shelves"},
   {src:"assets/towel.jpg", cap:"The Finish", cls:"", alt:"Barber finishing a hot-towel treatment"},
@@ -1094,6 +1115,8 @@ var hero = $("#home"), heroSticky = $("#heroSticky"), heroBgWrap = $("#heroBgWra
     chips = $$(".chip"), scrollHint = $("#scrollHint");
 var tx = 0, ty = 0, cx = 0, cy = 0, heroVisible = true;
 function clamp01(v){ return Math.max(0, Math.min(1, v)); }
+/* Stay fully visible until `start` of the push-in, then fade — no black pinned screen */
+function fadeLate(e, start){ return clamp01(1 - Math.max(0, e - start) / (1 - start)); }
 function onPointer(e){
   var r = heroSticky.getBoundingClientRect();
   tx = Math.max(-.5, Math.min(.5, (e.clientX - r.left) / r.width - .5));
@@ -1107,8 +1130,10 @@ if(!reduced){
     tx = Math.max(-.5, Math.min(.5, e.gamma / 55));
     ty = Math.max(-.5, Math.min(.5, (e.beta - 42) / 70));
   });
-  (function loop(t){
+  var heroLoopRunning = false;
+  function loop(t){
     t = t || 0;
+    if(!heroVisible || document.hidden){ heroLoopRunning = false; return; }
     cx += (tx - cx) * .055;
     cy += (ty - cy) * .055;
     if(heroVisible){
@@ -1119,7 +1144,7 @@ if(!reduced){
       var mx = cx + idleX * .45, my = cy + idleY * .45;
       heroBgWrap.style.transform = "translate(" + (mx * -26) + "px," + (my * -18) + "px) scale(" + (1 + e * .34) + ")";
       heroHead.style.transform = "translate(" + (mx * 30) + "px," + (my * 18 - e * 90) + "px) scale(" + (1 + e * .22) + ")";
-      heroHead.style.opacity = clamp01(1 - e * 1.25);
+      heroHead.style.opacity = fadeLate(e, .68);
       headLines.forEach(function(line, i){
         var dir = i === 0 ? -1 : (i === 2 ? 1 : 0);
         line.style.transform = "translateX(" + (dir * (mx * 16 + e * 190)) + "px)";
@@ -1136,7 +1161,7 @@ if(!reduced){
         ob.style.transform =
           "translate(" + (mx * d + parseFloat(out[0]) * e) + "px," + (my * d * .72 + bob + parseFloat(out[1]) * e) + "px)" +
           " rotate(" + (rot + mx * 17 + Math.sin(t / 2400 + i * 1.7) * 4) + "deg) scale(" + (1 + e * .55) + ")";
-        ob.style.opacity = clamp01(1 - e * 1.5);
+        ob.style.opacity = fadeLate(e, .58);
       });
       bokehs.forEach(function(b){
         var d = parseFloat(b.getAttribute("data-depth")) || -30;
@@ -1146,18 +1171,34 @@ if(!reduced){
         var d = parseFloat(ch.getAttribute("data-depth")) || 24;
         var bob = Math.sin(t / 2100 + i * 2.3) * 6;
         ch.style.transform = "translate(" + (mx * d) + "px," + (my * d * .7 + bob - e * 150) + "px)";
-        ch.style.opacity = clamp01(1 - e * 1.7);
-        ch.style.pointerEvents = e > .45 ? "none" : "";
+        ch.style.opacity = fadeLate(e, .62);
+        ch.style.pointerEvents = e > .8 ? "none" : "";
       });
       heroCopy.style.transform = "translateY(" + (-e * 84) + "px)";
-      heroCopy.style.opacity = clamp01(1 - e * 1.7);
-      heroCopy.style.pointerEvents = e > .45 ? "none" : "";
+      heroCopy.style.opacity = fadeLate(e, .76);
+      heroCopy.style.pointerEvents = e > .9 ? "none" : "";
       if(scrollHint) scrollHint.style.opacity = clamp01(1 - p * 4);
     }
     requestAnimationFrame(loop);
-  })(0);
+  }
+  window.__startHeroLoop = function(){
+    if(!heroLoopRunning && heroVisible && !document.hidden){
+      heroLoopRunning = true; requestAnimationFrame(loop);
+    }
+  };
+  window.__startHeroLoop();
 }
-new IntersectionObserver(function(en){ heroVisible = en[0].isIntersecting; }).observe(hero);
+new IntersectionObserver(function(en){
+  heroVisible = en[0].isIntersecting;
+  if(heroVisible && window.__startHeroLoop) window.__startHeroLoop();
+  if(heroVisible && window.__startDust) window.__startDust();
+}).observe(hero);
+document.addEventListener("visibilitychange", function(){
+  if(!document.hidden){
+    if(window.__startHeroLoop) window.__startHeroLoop();
+    if(window.__startDust) window.__startDust();
+  }
+});
 
 /* Gold dust particles */
 var canvas = $("#dust"), ctx = canvas.getContext("2d"), motes = [];
@@ -1179,7 +1220,9 @@ function makeMotes(){
 sizeCanvas(); makeMotes();
 window.addEventListener("resize", function(){ sizeCanvas(); makeMotes(); });
 if(!reduced){
-  (function dust(t){
+  var dustRunning = false;
+  function dust(t){
+    if(!heroVisible || document.hidden){ dustRunning = false; return; }
     if(heroVisible){
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       motes.forEach(function(m){
@@ -1195,7 +1238,13 @@ if(!reduced){
       });
     }
     requestAnimationFrame(dust);
-  })(0);
+  }
+  window.__startDust = function(){
+    if(!dustRunning && heroVisible && !document.hidden){
+      dustRunning = true; requestAnimationFrame(dust);
+    }
+  };
+  window.__startDust();
 }
 
 /* ---------------- SERVICES GRID ---------------- */
@@ -1205,7 +1254,7 @@ SERVICES.forEach(function(s, i){
   card.className = "svc" + (s.cat === "package" ? " hide" : "");
   card.setAttribute("data-cat", s.cat);
   card.innerHTML =
-    '<div class="svc-img"><img src="' + s.img + '" alt="' + s.name + ' at Razor and Ritual sample salon" loading="lazy">' +
+    '<div class="svc-img"><img src="' + s.img + '" alt="' + s.name + ' at Razor and Ritual sample salon" loading="lazy" decoding="async">' +
     '<span class="svc-num">No. ' + ("0" + (i + 1)).slice(-2) + '</span></div>' +
     '<div class="svc-body"><h3>' + s.name + '</h3><p>' + s.desc + '</p>' +
     '<div class="svc-row"><div class="price">' + inr(s.price) + '<small>' + s.mins + ' minutes</small></div>' +
@@ -1215,7 +1264,9 @@ SERVICES.forEach(function(s, i){
 /* 3D tilt on service + package cards */
 function addTilt(el, strength){
   if(reduced) return;
+  if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
   el.addEventListener("pointermove", function(e){
+    if(e.pointerType !== "mouse") return;
     var r = el.getBoundingClientRect();
     var px = (e.clientX - r.left) / r.width - .5;
     var py = (e.clientY - r.top) / r.height - .5;
@@ -1419,6 +1470,12 @@ $("#confirmBtn").addEventListener("click", function(){
     showErr("errDate"); ok = false; firstBad = firstBad || dateInput;
   }
   if(!chosenSlot()){ showErr("errSlot"); ok = false; firstBad = firstBad || slotGrid; }
+  else if(dateInput.value === todayStr(0) &&
+          (10 + SLOT_TIMES.indexOf(chosenSlot())) <= new Date().getHours()){
+    renderSlots();
+    showErr("errSlot", "That time has just passed — please pick a later slot.");
+    ok = false; firstBad = firstBad || slotGrid;
+  }
   var name = $("#nameInput").value.trim();
   if(name.length < 2){
     showErr("errName"); $("#nameInput").classList.add("invalid");
@@ -1482,7 +1539,7 @@ GALLERY.forEach(function(g, i){
   b.className = "gal-item " + g.cls;
   b.type = "button";
   b.setAttribute("aria-label", "View photo: " + g.cap);
-  b.innerHTML = '<img src="' + g.src + '" alt="' + g.alt + '" loading="lazy"><span>' + g.cap + '</span>';
+  b.innerHTML = '<img src="' + g.src + '" alt="' + g.alt + '" loading="lazy" decoding="async"><span>' + g.cap + '</span>';
   b.addEventListener("click", function(){ openLB(i); });
   galGrid.appendChild(b);
 });
